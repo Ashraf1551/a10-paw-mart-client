@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+/* Smooth theme transition */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, color 0.2s ease,
+    border-color 0.3s ease;
+}
+
+/* Custom dark theme enhancements */
+[data-theme="dark"] {
+  --gradient-start: #18181b;
+  --gradient-end: #27272a;
+}
+
+/* Glass card styling for dark theme */
+[data-theme="dark"] .card {
+  background: rgba(39, 39, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Glass button effect - no glow */
+[data-theme="dark"] .btn-primary {
+  background: rgba(63, 63, 70, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: rgba(82, 82, 91, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+
+/* Better text contrast */
+[data-theme="dark"] .text-base-content\/60 {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="dark"] .text-base-content\/70 {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Gradient backgrounds for sections */
+[data-theme="dark"] .bg-base-200 {
+  background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+}
+
+/* Glass input styling */
+[data-theme="dark"] .input,
+[data-theme="dark"] .select,
+[data-theme="dark"] .textarea {
+  background: rgba(39, 39, 42, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .input:focus,
+[data-theme="dark"] .select:focus,
+[data-theme="dark"] .textarea:focus {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+/* Glass table styling for dark mode */
+[data-theme="dark"] .table thead {
+  background: rgba(39, 39, 42, 0.6);
+}
+
+[data-theme="dark"] .table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Glass badge effect - no glow */
+[data-theme="dark"] .badge-primary {
+  background: rgba(63, 63, 70, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+/* Glass navbar effect */
+[data-theme="dark"] nav {
+  background: rgba(24, 24, 27, 0.8) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Glass footer effect */
+[data-theme="dark"] footer {
+  background: rgba(24, 24, 27, 0.9) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Hide Swiper navigation arrows on mobile */
+@media (max-width: 639px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
+  }
+}
